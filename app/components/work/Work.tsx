@@ -30,24 +30,28 @@ const currentImages = portfolioData[category];
 
   {/* Buttons */}
   <div className="flex gap-4 justify-center mb-6 md:mb-10 flex-wrap">
-    {Object.keys(portfolioData).map((cat) => (
-      <button
-        key={cat}
-        onClick={() => setCategory(cat)}
-        className={`px-4 py-2 md:px-5 md:py-2 cursor-pointer rounded-full border ${
-          category === cat ? "bg-white text-[#F48029] text-base md:text-lg" : "text-white"
-        }`}
-        style={{ fontFamily: "Glorify DEMO" }}
-      >
-        {cat === "furry"
-          ? "Furry Art"
-          : cat === "character"
-          ? "Character Art"
-          : cat === "logo"
-          ? "Logo"
-          : "NFT"}
-      </button>
-    ))}
+  {Object.keys(portfolioData).map((cat) => {
+  const categoryKey = cat as Category; // cast string to Category
+  return (
+    <button
+      key={categoryKey}
+      onClick={() => setCategory(categoryKey)}
+      className={`px-4 py-2 md:px-5 md:py-2 cursor-pointer rounded-full border ${
+        category === categoryKey ? "bg-white text-[#F48029] text-base md:text-lg" : "text-white"
+      }`}
+      style={{ fontFamily: "Glorify DEMO" }}
+    >
+      {categoryKey === "furry"
+        ? "Furry Art"
+        : categoryKey === "character"
+        ? "Character Art"
+        : categoryKey === "logo"
+        ? "Logo"
+        : "NFT"}
+    </button>
+  );
+})}
+
   </div>
 
   {/* Images Grid */}
