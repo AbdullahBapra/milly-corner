@@ -1,6 +1,6 @@
 import React from "react";
 import { useState } from "react";
- 
+import { FormEvent } from "react";
 
 export default function Contact() {
 
@@ -12,7 +12,7 @@ export default function Contact() {
     message: "",
   });
 
-  const handlesubmit = async (e) => {
+  const handlesubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     try {
       const response = await fetch("/api/contact", {
