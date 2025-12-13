@@ -38,7 +38,7 @@ export default function Contact() {
 
 
 
-  const handelcahnge = (e: ChangeEvent<HTMLInputElement>) => {
+  const handelcahnge = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
