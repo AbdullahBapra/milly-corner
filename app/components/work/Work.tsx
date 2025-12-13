@@ -1,17 +1,20 @@
 import React, { useState } from "react";
 
-export default function Work() {
-  const [category, setCategory] = useState("furry");
-  const [selectedImg, setSelectedImg] = useState(null); // clicked image for modal
+export default function Work() {  
+  type Category = "furry" | "character" | "logo" | "nft";
 
-  const portfolioData = {
-    furry: ["/artwork1.jpg", "/artwork2.jpg", "/artwork3.jpg", "/artwork1.jpg"],
-    character: ["/character1.png", "/character2.png", "/character3.png", "/character4.png"],
-    logo: ["/logo1.png", "/logo2.png", "/logo3.png", "/logo4.png"],
-    nft: ["/nft1.png", "/nft2.png", "/nft3.png", "/nft4.png"],
-  };
+ const [category, setCategory] = useState<Category>("furry");
+const [selectedImg, setSelectedImg] = useState<string | null>(null);
 
-  const currentImages = portfolioData[category];
+
+ const portfolioData: Record<Category, string[]> = {
+  furry: ["/artwork1.jpg", "/artwork2.jpg", "/artwork3.jpg", "/artwork1.jpg"],
+  character: ["/character1.png", "/character2.png", "/character3.png", "/character4.png"],
+  logo: ["/logo1.png", "/logo2.png", "/logo3.png", "/logo4.png"],
+  nft: ["/nft1.png", "/nft2.png", "/nft3.png", "/nft4.png"],
+};
+
+const currentImages = portfolioData[category];
 
   return (
    <div
