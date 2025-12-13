@@ -1,6 +1,6 @@
 import React from "react";
 import { useState } from "react";
-import { FormEvent } from "react";
+import { FormEvent , ChangeEvent } from "react";
 
 export default function Contact() {
 
@@ -38,7 +38,7 @@ export default function Contact() {
 
 
 
-  const handelcahnge = (e: FormEvent<HTMLFormElement>) => {
+  const handelcahnge = (e: ChangeEvent<HTMLInputElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
