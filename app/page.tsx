@@ -13,26 +13,26 @@ import Footer from "./components/footer/Footer";
 
 export default function Home() {
   
-function AnimatedNumber({ value, duration = 2 }) {
-  const [count, setCount] = useState(0);
+function AnimatedNumber({ value, duration = 2 }: { value: number; duration?: number }) {
+    const [count, setCount] = useState(0);
 
-  useEffect(() => {
-    let start = 0;
-    const end = value;
-    const increment = end / (duration * 60); // assuming 60 frames per second
-    const interval = setInterval(() => {
-      start += increment;
-      if (start >= end) { 
-        start = end;
-        clearInterval(interval);
-      }
-      setCount(Math.floor(start));
-    }, 1000 / 60); // 60fps
-    return () => clearInterval(interval);
-  }, [value, duration]);
+    useEffect(() => {
+      let start = 0;
+      const end = value;
+      const increment = end / (duration * 60); // assuming 60fps
+      const interval = setInterval(() => {
+        start += increment;
+        if (start >= end) { 
+          start = end;
+          clearInterval(interval);
+        }
+        setCount(Math.floor(start));
+      }, 1000 / 60); // 60fps
+      return () => clearInterval(interval);
+    }, [value, duration]);
 
-  return <span>{count}</span>;
-}
+    return <span>{count}</span>;
+  }
 
   return (
     <> 
