@@ -38,7 +38,7 @@ export default function Contact() {
 
 
 
-  const handelcahnge = (e) => {
+  const handelcahnge = (e: FormEvent<HTMLFormElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
