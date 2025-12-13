@@ -27,7 +27,7 @@ const questions = [
 export default function Question() {
   const [openIndex, setOpenIndex] = useState(null);
 
-  const toggle = (index) => {
+  const toggle = (index : number) => {
     setOpenIndex(openIndex === index ? null : index);
   };
 
